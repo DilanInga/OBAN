@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OBBAN — Inicio</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/navbar.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+  <link rel="stylesheet" href="css/index.css"/>
+  <style>
+    /* ── HERO CON IMAGEN ──────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 72px 72px;
+      overflow: hidden;
+    }
+    .hero-img-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1800&auto=format&fit=crop&q=80') center/cover no-repeat;
+    }
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(8,9,13,0.45) 0%,
+          rgba(8,9,13,0.25) 40%,
+          rgba(8,9,13,0.70) 75%,
+          rgba(8,9,13,0.97) 100%),
+        linear-gradient(to right,
+          rgba(8,9,13,0.6) 0%,
+          transparent 60%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero-content {
+      max-width: 700px;
+      padding-top: 160px;
+      margin-bottom: 64px;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 28px;
+      letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+      row-gap: 24px;
+    }
+    .hm-item { padding: 0 48px 0 0; }
+    .hm-item:first-child { padding-left: 0; }
+    .hm-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 300; color: var(--text-white); letter-spacing: -0.04em; }
+    .hm-unit { font-family: var(--font-display); font-size: 1.4rem; color: var(--accent); }
+    .hm-item p { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+    .hm-sep { width: 1px; height: 48px; background: rgba(255,255,255,0.1); margin-right: 48px; flex-shrink: 0; }
+    .hero-scroll-hint { position: absolute; bottom: 72px; right: 72px; display: flex; align-items: center; gap: 14px; z-index: 1; }
+    .hero-scroll-hint span { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); writing-mode: vertical-rl; transform: rotate(180deg); }
+    .scroll-track { width: 1px; height: 60px; background: rgba(255,255,255,0.15); position: relative; overflow: hidden; }
+    .scroll-thumb { width: 100%; height: 20px; background: var(--accent); animation: scroll-down 2s ease-in-out infinite; }
+    @keyframes scroll-down { 0% { transform: translateY(-100%); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(300%); opacity: 0; } }
+
+    /* ── INTRO (claro) ────────────────────────────────────── */
+    .intro-section { padding: var(--section-pad); background: #f7f8fa; border-top: 1px solid #e8eaef; }
+    .intro-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-section .label { color: #3d6478; }
+    .intro-section .label::before { background: #3d6478; }
+    .intro-section .section-title { color: #0f1420; }
+    .intro-section .section-title em { color: var(--accent-dim); }
+    .intro-section .divider { background: var(--accent); }
+    .intro-section p { color: #4a5568; font-size: 15px; }
+    .intro-section .btn-ghost { color: var(--accent-dim); }
+    .intro-visual { position: relative; width: 100%; aspect-ratio: 1; max-width: 460px; margin-left: auto; }
+    .iv-card { position: absolute; background: #fff; border: 1px solid #e8eaef; box-shadow: 0 4px 24px rgba(0,0,0,0.06); padding: 20px 22px; display: flex; align-items: center; gap: 14px; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; width: 220px; }
+    .iv-card:hover { border-color: var(--accent-border); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(90,143,168,0.12); }
+    .iv-card--1 { top: 0; left: 0; }
+    .iv-card--2 { top: 0; right: 0; }
+    .iv-card--3 { bottom: 0; left: 0; }
+    .iv-card--4 { bottom: 0; right: 0; }
+    .iv-icon { width: 32px; height: 32px; color: var(--accent); flex-shrink: 0; }
+    .iv-icon svg { width: 100%; height: 100%; }
+    .iv-card p { font-size: 13px; color: #4a5568; line-height: 1.4; margin: 0; }
+    .iv-center-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90px; height: 90px; border: 1px solid var(--accent-border); background: #fff; box-shadow: 0 4px 20px rgba(90,143,168,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .iv-center-badge span { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: #0f1420; letter-spacing: 0.05em; }
+    .iv-center-badge small { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-top: 2px; }
+
+    /* ── SERVICIOS PREVIEW (oscuro) ───────────────────────── */
+    .services-preview { padding: var(--section-pad); background: var(--bg-dark); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+    .sp-inner { max-width: var(--max-w); margin: 0 auto; }
+    .sp-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+    .sp-header .section-title { margin-bottom: 0; }
+    .sp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); }
+    .sp-card { background: var(--bg-card); padding: 36px 28px 32px; position: relative; text-decoration: none; display: flex; flex-direction: column; gap: 12px; transition: background 0.35s, transform 0.35s; overflow: hidden; }
+    .sp-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.4s var(--ease); }
+    .sp-card:hover::before { width: 100%; }
+    .sp-card:hover { background: var(--bg-card-hover); }
+    .sp-card--accent { background: rgba(90,143,168,0.06); }
+    .sp-card--accent::after { content: 'Destacado'; position: absolute; top: 16px; right: 16px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; border: 1px solid var(--accent-border); padding: 3px 8px; }
+    .sp-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
+    .sp-icon { width: 36px; height: 36px; color: var(--accent); }
+    .sp-icon svg { width: 100%; height: 100%; }
+    .sp-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 400; color: var(--text-white); margin-top: 4px; }
+    .sp-card p { font-size: 13px; line-height: 1.7; flex: 1; }
+    .sp-arrow { font-size: 16px; color: var(--accent); transition: transform 0.3s; align-self: flex-start; }
+    .sp-card:hover .sp-arrow { transform: translateX(6px); }
+
+    /* ── PRODUCTOS (claro) ────────────────────────────────── */
+    .products-section { padding: var(--section-pad); background: #f7f8fa; }
+    .products-inner { max-width: var(--max-w); margin: 0 auto; }
+    .products-header { text-align: center; margin-bottom: 56px; }
+    .products-header .label { color: #3d6478; }
+    .products-header .label::before { background: #3d6478; }
+    .products-header .section-title { color: #0f1420; }
+    .products-header .section-title em { color: var(--accent-dim); }
+    .products-divider { width: 48px; height: 2px; background: var(--accent); margin: 16px auto 0; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #dde1e8; border: 1px solid #dde1e8; }
+    .prod-card { background: #fff; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; text-decoration: none; transition: box-shadow 0.3s, transform 0.3s; position: relative; overflow: hidden; min-height: 200px; justify-content: space-between; }
+    .prod-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.4s var(--ease); }
+    .prod-card:hover::after { width: 100%; }
+    .prod-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .prod-card-top { display: flex; flex-direction: column; gap: 8px; }
+    .prod-cat { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .prod-card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: #0f1420; line-height: 1.2; }
+    .prod-card p { font-size: 13px; color: #6b7484; line-height: 1.65; }
+    .prod-card-img-placeholder { width: 100%; height: 140px; background: linear-gradient(135deg, #e8eef4 0%, #d0dce6 100%); display: flex; align-items: center; justify-content: center; }
+    .prod-card-img-placeholder svg { width: 56px; height: 56px; color: var(--accent-dim); opacity: 0.5; }
+    .prod-learn { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; transition: gap 0.3s; }
+    .prod-card:hover .prod-learn { gap: 10px; }
+    .prod-card--featured { background: linear-gradient(135deg, rgba(90,143,168,0.05) 0%, rgba(61,100,120,0.03) 100%); border-left: 2px solid var(--accent-border); }
+
+    /* ── ABOUT US watermark ───────────────────────────────── */
+    .about-section { padding: var(--section-pad); background: #fff; position: relative; overflow: hidden; border-top: 1px solid #e8eaef; }
+    .about-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-display); font-size: clamp(80px, 14vw, 180px); font-weight: 600; color: rgba(90,143,168,0.04); white-space: nowrap; pointer-events: none; letter-spacing: -0.04em; user-select: none; }
+    .about-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; text-align: center; }
+    .about-inner .label { color: #3d6478; }
+    .about-inner .label::before { background: #3d6478; }
+    .about-section .section-title { color: #0f1420; }
+    .about-section .section-title em { color: var(--accent-dim); }
+    .about-tagline { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 300; font-style: italic; color: #3d6478; margin-bottom: 32px; }
+    .about-inner p { font-size: 15px; color: #4a5568; line-height: 1.85; max-width: 680px; margin: 0 auto 36px; }
+    .about-inner .btn-primary { background: var(--accent); color: #fff; }
+    .about-inner .btn-primary:hover { background: var(--accent-light); }
+
+    /* ── QUOTE y CTA (oscuros) ────────────────────────────── */
+    .featured-quote { padding: var(--section-pad); background: var(--bg-deep); border-top: 1px solid var(--border-soft); }
+    .fq-inner { max-width: 820px; margin: 0 auto; text-align: center; position: relative; }
+    .fq-mark { width: 48px; margin: 0 auto 24px; display: block; color: var(--accent); }
+    blockquote { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 300; font-style: italic; color: var(--text-white); line-height: 1.5; margin-bottom: 32px; letter-spacing: -0.01em; }
+    cite { display: flex; flex-direction: column; align-items: center; gap: 4px; font-style: normal; }
+    cite strong { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    cite span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+    .cta-section { padding: var(--section-pad); background: var(--bg-dark); border-top: 1px solid var(--border-soft); }
+    .cta-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cta-inner .section-title { max-width: 600px; }
+    .cta-inner p { max-width: 480px; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .sp-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero { padding: 0 32px 56px; }
+      .hero-content { padding-top: 120px; }
+      .hero-scroll-hint { display: none; }
+      .intro-inner { grid-template-columns: 1fr; }
+      .intro-visual { max-width: 340px; margin: 0 auto; }
+      .iv-card { width: 180px; padding: 14px 16px; }
+      .sp-header { flex-direction: column; align-items: flex-start; }
+      .mega-menu, .mega-menu.wide { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-title { font-size: 2.8rem; }
+      .sp-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .hm-sep { display: none; }
+      .hero-metrics { gap: 24px; }
+      .hm-item { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR CON MEGA-MENÚ ── -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-mark">OBBAN</span>
+      <span class="logo-tag">Power</span>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="index.html" class="nav-link" data-page="index">Inicio</a>
+      </li>
+      <li class="nav-item">
+        <a href="servicios.html" class="nav-link" data-page="servicios">Divisiones <span class="nav-chevron">▾</span></a>
+        <div class="mega-menu wide">
+          <div class="mega-menu-cols">
+            <div class="mega-col">
+              <p class="mega-col-title">Instalaciones</p>
+              <a href="servicios.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1L2 7h4v8l8-10H10L8 1z" fill="currentColor"/></svg>Instalaciones Eléctricas</a>
+              <a href="servicios.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="4" stroke="currentColor" stroke-width="1.2"/><path d="M4 12h8l2 4H2l2-4z" fill="currentColor" opacity=".5"/></svg>Energía Solar Fotovoltaica</a>
+              <a href="servicios.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M5 9h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Automatización Industrial</a>
+            </div>
+            <div class="mega-col">
+              <p class="mega-col-title">Soporte</p>
+              <a href="servicios.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Mantenimiento 24/7</a>
+              <a href="servicios.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13l5-4 2 2 3-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Consultoría Energética</a>
+              <a href="contacto.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 6l6 4 6-4" stroke="currentColor" stroke-width="1.2"/></svg>Solicitar Cotización</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="nosotros.html" class="nav-link" data-page="nosotros">Nosotros</a>
+      </li>
+      <li class="nav-item">
+        <a href="proyectos.html" class="nav-link" data-page="proyectos">Proyectos <span class="nav-chevron">▾</span></a>
+        <div class="mega-menu">
+          <a href="proyectos.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx=".5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx=".5" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx=".5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx=".5" stroke="currentColor" stroke-width="1.2"/></svg>Todos los Proyectos</a>
+          <a href="proyectos.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1L2 7h4v8l8-10H10L8 1z" fill="currentColor"/></svg>Proyectos Industriales</a>
+          <a href="proyectos.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="4" stroke="currentColor" stroke-width="1.2"/><path d="M4 12h8l2 4H2l2-4z" fill="currentColor" opacity=".5"/></svg>Proyectos Solares</a>
+          <a href="proyectos.html" class="mega-link"><svg viewBox="0 0 16 16" fill="none"><path d="M2 13h12M4 13V7l4-4 4 4v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="9" width="4" height="4" stroke="currentColor" stroke-width="1.2"/></svg>Proyectos Residenciales</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="drones.html" class="nav-link" data-page="drones">Drones</a>
+      </li>
+      <li class="nav-item">
+        <a href="contacto.html" class="nav-link" data-page="contacto">Contacto</a>
+      </li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='contacto.html'">Solicitar cotización</button>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="index.html"         class="nav-link" data-page="index">Inicio</a>
+    <a href="servicios.html"     class="nav-link" data-page="servicios">Servicios</a>
+    <a href="nosotros.html"      class="nav-link" data-page="nosotros">Nosotros</a>
+    <a href="proyectos.html"     class="nav-link" data-page="proyectos">Proyectos</a>
+    <a href="drones.html"        class="nav-link" data-page="drones">Drones</a>
+    <a href="contacto.html"      class="nav-link" data-page="contacto">Contacto</a>
+    <button class="nav-cta" onclick="location.href='contacto.html'">Solicitar cotización</button>
+  </div>
+
+  <!-- ── HERO CON IMAGEN DE FONDO ── -->
+  <section class="hero">
+    <div class="hero-img-bg"></div>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-content" data-reveal>
+        <span class="label">Soluciones eléctricas industriales</span>
+        <h1 class="hero-title">
+          Energía que <em>impulsa</em><br/>el futuro de<br/>tu empresa
+        </h1>
+        <p class="hero-desc">
+          Diseñamos, instalamos y mantenemos infraestructura eléctrica de precisión para industria, comercio y residencias. Más de 15 años de experiencia respaldan cada proyecto.
+        </p>
+        <div class="hero-actions">
+          <a href="servicios.html" class="btn btn-primary">Explorar servicios</a>
+          <a href="proyectos.html" class="btn btn-outline">Ver proyectos</a>
+        </div>
+      </div>
+      <div class="hero-metrics" data-reveal data-delay="200">
+        <div class="hm-item">
+          <span class="hm-num" data-count="500">0</span><span class="hm-unit">+</span>
+          <p>Proyectos completados</p>
+        </div>
+        <div class="hm-sep"></div>
+        <div class="hm-item">
+          <span class="hm-num" data-count="15">0</span><span class="hm-unit"> años</span>
+          <p>De experiencia</p>
+        </div>
+        <div class="hm-sep"></div>
+        <div class="hm-item">
+          <span class="hm-num" data-count="98">0</span><span class="hm-unit">%</span>
+          <p>Tasa de satisfacción</p>
+        </div>
+        <div class="hm-sep"></div>
+        <div class="hm-item">
+          <span class="hm-num" data-count="24">0</span><span class="hm-unit">/7</span>
+          <p>Soporte técnico</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Desplaza</span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- ── INTRO (fondo claro) ── -->
+  <section class="intro-section">
+    <div class="intro-inner">
+      <div class="intro-left" data-reveal="left">
+        <span class="label">Quiénes somos</span>
+        <h2 class="section-title">Una empresa construida sobre <em>precisión</em></h2>
+        <div class="divider"></div>
+        <p>OBBAN nació con una misión clara: ofrecer soluciones eléctricas que combinen ingeniería de alto nivel con un servicio cercano y confiable. Hoy somos referentes en el sector, con presencia en proyectos residenciales, comerciales e industriales a escala nacional.</p>
+        <br/>
+        <p>Nuestro equipo de ingenieros certificados y técnicos especializados garantiza cada instalación bajo los más estrictos estándares de seguridad y eficiencia energética.</p>
+        <a href="servicios.html" class="btn btn-ghost" style="margin-top:28px;">Conocer nuestros servicios →</a>
+      </div>
+      <div class="intro-right" data-reveal="right">
+        <div class="intro-visual">
+          <div class="iv-card iv-card--1">
+            <span class="iv-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2L4 14h8v16l16-18h-8L16 2z" fill="currentColor"/></svg></span>
+            <p>Alta eficiencia energética</p>
+          </div>
+          <div class="iv-card iv-card--2">
+            <span class="iv-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M16 10v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <p>Respuesta en menos de 2 h</p>
+          </div>
+          <div class="iv-card iv-card--3">
+            <span class="iv-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 26l10-8 4 4 6-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p>Normas internacionales</p>
+          </div>
+          <div class="iv-card iv-card--4">
+            <span class="iv-icon"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 16l4 4 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p>Garantía en cada proyecto</p>
+          </div>
+          <div class="iv-center-badge">
+            <span>OBBAN</span>
+            <small>certified</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICIOS PREVIEW (oscuro) ── -->
+  <section class="services-preview">
+    <div class="sp-inner">
+      <div class="sp-header" data-reveal>
+        <div>
+          <span class="label">Nuestros servicios</span>
+          <h2 class="section-title">Todo lo que <em>necesitas</em>,<br/>en un solo lugar</h2>
+        </div>
+        <a href="servicios.html" class="btn btn-ghost">Ver todos los servicios →</a>
+      </div>
+      <div class="sp-grid" data-reveal-group>
+        <a href="servicios.html" class="sp-card hover-lift" data-reveal>
+          <div class="sp-num">01</div>
+          <div class="sp-icon"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4L6 18h10v18l18-20H22L20 4z" fill="currentColor"/></svg></div>
+          <h3>Instalaciones Eléctricas</h3>
+          <p>Diseño y montaje para residencias, locales comerciales e industrias bajo normativa vigente.</p>
+          <span class="sp-arrow">→</span>
+        </a>
+        <a href="servicios.html" class="sp-card sp-card--accent hover-lift" data-reveal>
+          <div class="sp-num">02</div>
+          <div class="sp-icon"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="13" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 24h16l3 12H9l3-12z" fill="currentColor" opacity=".5"/></svg></div>
+          <h3>Energía Solar</h3>
+          <p>Instalación de sistemas fotovoltaicos de última generación. Ahorra hasta un 80 % en tu factura.</p>
+          <span class="sp-arrow">→</span>
+        </a>
+        <a href="servicios.html" class="sp-card hover-lift" data-reveal>
+          <div class="sp-num">03</div>
+          <div class="sp-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 20h12M14 26h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="28" cy="26" r="3" fill="currentColor"/></svg></div>
+          <h3>Automatización</h3>
+          <p>Sistemas inteligentes de gestión energética y domótica para el hogar y la empresa.</p>
+          <span class="sp-arrow">→</span>
+        </a>
+        <a href="servicios.html" class="sp-card hover-lift" data-reveal>
+          <div class="sp-num">04</div>
+          <div class="sp-icon"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5v5M31 9l-4 4M35 20h-5M31 31l-4-4M20 35v-5M9 31l4-4M5 20h5M9 9l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <h3>Mantenimiento 24/7</h3>
+          <p>Servicio técnico preventivo y correctivo disponible todo el año, con respuesta en menos de 2 horas.</p>
+          <span class="sp-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CENTRO DE PRODUCTOS (fondo claro) ── -->
+  <section class="products-section">
+    <div class="products-inner">
+      <div class="products-header" data-reveal>
+        <span class="label">Productos</span>
+        <h2 class="section-title">Centro de <em>Productos</em></h2>
+        <div class="products-divider"></div>
+      </div>
+      <div class="products-grid" data-reveal-group>
+        <a href="servicios.html" class="prod-card prod-card--featured" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Energía Solar</span>
+            <h3>Inversores Híbridos Residenciales</h3>
+            <p>Soluciones compactas y eficientes para el hogar, con gestión inteligente de energía solar y baterías.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="14" stroke="currentColor" stroke-width="2"/><path d="M20 38h24l4 18H16l4-18z" fill="currentColor" opacity=".3"/><path d="M32 10v8M32 30v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+        <a href="servicios.html" class="prod-card" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Industrial</span>
+            <h3>Inversores Industriales y Comerciales</h3>
+            <p>Alta potencia para instalaciones comerciales e industriales de gran escala.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="48" rx="3" stroke="currentColor" stroke-width="2"/><path d="M20 24h24M20 32h24M20 40h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="40" r="4" fill="currentColor" opacity=".4"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+        <a href="servicios.html" class="prod-card" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Respaldo</span>
+            <h3>Sistemas UPS de Potencia</h3>
+            <p>Protección ininterrumpida para equipos críticos, disponibles en configuraciones modulares.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="48" height="40" rx="3" stroke="currentColor" stroke-width="2"/><path d="M32 24v16M24 32h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+        <a href="servicios.html" class="prod-card" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Infraestructura</span>
+            <h3>Data Center Modular</h3>
+            <p>Centros de datos compactos y eficientes con gestión integrada de energía y enfriamiento.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="22" height="48" rx="2" stroke="currentColor" stroke-width="2"/><rect x="34" y="8" width="22" height="22" rx="2" stroke="currentColor" stroke-width="2"/><rect x="34" y="34" width="22" height="22" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+        <a href="servicios.html" class="prod-card" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Climatización</span>
+            <h3>Enfriamiento de Precisión</h3>
+            <p>Sistemas de enfriamiento de alta precisión para salas de servidores y entornos críticos.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M32 8v48M8 32h48M17 17l30 30M47 17L17 47" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+        <a href="servicios.html" class="prod-card" data-reveal>
+          <div class="prod-card-top">
+            <span class="prod-cat">Almacenamiento</span>
+            <h3>Baterías de Almacenamiento</h3>
+            <p>Soluciones de almacenamiento de energía para maximizar el uso solar y reducir costos.</p>
+          </div>
+          <div class="prod-card-img-placeholder">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="16" y="10" width="32" height="50" rx="3" stroke="currentColor" stroke-width="2"/><rect x="24" y="4" width="16" height="8" rx="1" stroke="currentColor" stroke-width="2"/><path d="M32 24v16M26 32h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="prod-learn">Conocer más →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT US CON WATERMARK ── -->
+  <section class="about-section" data-reveal>
+    <div class="about-watermark">OBBAN</div>
+    <div class="about-inner">
+      <span class="label">Sobre nosotros</span>
+      <h2 class="section-title">Para un mundo digital <em>sostenible</em></h2>
+      <p class="about-tagline">Energía limpia, tecnología de precisión</p>
+      <p>OBBAN nació con la misión de transformar la infraestructura eléctrica con soluciones innovadoras, sostenibles y de alto rendimiento. Contamos con un equipo de ingenieros senior con más de 15 años de experiencia, especializados en el desarrollo técnico de infraestructura crítica.</p>
+      <a href="servicios.html" class="btn btn-primary" style="display:inline-flex;">Conocer más →</a>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIO ── -->
+  <section class="featured-quote">
+    <div class="fq-inner" data-reveal>
+      <svg class="fq-mark" viewBox="0 0 48 40" fill="none">
+        <path d="M0 40V24C0 10.7 8 3.3 24 0l3 5C16.3 7 12.3 11.7 12 19h12v21H0zm26 0V24C26 10.7 34 3.3 50 0l3 5C42.3 7 38.3 11.7 38 19h12v21H26z" fill="currentColor" opacity=".15"/>
+      </svg>
+      <blockquote>OBBAN transformó por completo la infraestructura eléctrica de nuestra planta. El nivel técnico del equipo y la puntualidad en los plazos superaron todas nuestras expectativas.</blockquote>
+      <cite>
+        <strong> Francisco Caiza </strong>
+        <span>Director de Operaciones, Industrias del Norte S.A.</span>
+      </cite>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section class="cta-section" data-reveal>
+    <div class="cta-inner">
+      <h2 class="section-title">¿Listo para optimizar<br/>tu <em>infraestructura eléctrica</em>?</h2>
+      <p>Cuéntanos tu proyecto y recibirás una cotización detallada sin costo, en menos de 24 horas.</p>
+      <a href="contacto.html" class="btn btn-primary" style="margin-top:32px;">Solicitar cotización gratuita</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER MEJORADO ── -->
+  <footer class="site-footer">
+    <div class="footer-body">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-mark">OBBAN</span>
+          <span class="logo-tag">Power</span>
+        </a>
+        <p>Soluciones eléctricas de precisión para la industria y el hogar. Tecnología, confianza y excelencia en cada proyecto.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">Ig</a>
+          <a href="#" class="social-link">Fb</a>
+          <a href="#" class="social-link">Yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <a href="servicios.html">Instalaciones Eléctricas</a>
+        <a href="servicios.html">Energía Solar</a>
+        <a href="servicios.html">Automatización</a>
+        <a href="servicios.html">Mantenimiento 24/7</a>
+        <a href="servicios.html">Consultoría</a>
+      </div>
+      <div class="footer-col">
+        <h5>Productos</h5>
+        <a href="servicios.html">Inversores Residenciales</a>
+        <a href="servicios.html">Inversores Industriales</a>
+        <a href="servicios.html">Sistemas UPS</a>
+        <a href="servicios.html">Data Center Modular</a>
+        <a href="servicios.html">Baterías</a>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <a href="index.html">Quiénes somos</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="estadisticas.html">Resultados</a>
+        <a href="#">Certificaciones</a>
+        <a href="#">Trabaja con nosotros</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <a href="contacto.html">Formulario de contacto</a>
+        <a href="tel:+593999999999">+593 99 695 6854</a>
+        <a href="mailto:info@obban.com">info@obban.com</a>
+        <a href="#">Emergencias 24/7</a>
+        <a href="#">Portal de clientes</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 OBBAN. Todos los derechos reservados.</p>
+      <div class="footer-legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
